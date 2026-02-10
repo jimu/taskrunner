@@ -1,0 +1,6 @@
+# Sample taskrunner config
+catfood: +catfood Fed cat
+litter:
+  arguments: +litter Clean litterboxes
+  description: "Clean litterboxes once a day"
+common: task rc.verbose=blank,header,label,new-uuid rc.context=none
