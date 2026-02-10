@@ -3,12 +3,14 @@ from abc import ABC, abstractmethod
 from typing import Any
 
 try:
-    import rich.console
-    import rich.table
+    import rich.console as rich_console
+    import rich.table as rich_table
 
     RICH_AVAILABLE = True
 except ImportError:
     RICH_AVAILABLE = False
+    rich_console = None
+    rich_table = None
 
 
 class Presenter(ABC):
@@ -52,9 +54,9 @@ class RichPresenter(Presenter):
     """Rich presenter that uses Rich library for colored output."""
 
     def __init__(self) -> None:
-        if RICH_AVAILABLE:
-            self.console = rich.console.Console()
-            self.Table = rich.table.Table
+        if RICH_AVAILABLE and rich_console and rich_table:
+            self.console = rich_console.Console()
+            self.Table = rich_table.Table
         else:
             # Fallback to basic presenter if Rich is not available
             self.console = None
