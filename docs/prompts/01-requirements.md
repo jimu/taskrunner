@@ -22,14 +22,17 @@
  * the "-n/--dry-run" optional argument means to not execute any commands
  * the "-v/--verbose" optional argument means to print any commands before running them
  * the "-V/--version" optional argument means to print the version of the script
- * when the special function "list" is supplied, list all the top level keys as a table. The first column is the task name, the second column is the description (if present)
- * Use the Rich python library to format the table and output colored output.
+ * when the special function "list" is supplied, list all the top level keys followed by the description (if present)
+ * when --color is specified, use the Rich python library to format list as a table and provide colored output.
+ * Create two Presenter classes. The basic presenter should strip any color-markdown and just output text (uses this for most tests), while the RichPresenter uses color markdown and formats the list as a table using Rich tables.
  * There is a special key that may appear in the config file that should not be used as a "task name": "common"
    * the common value is a string of arguments (common task arguments0 that should be merged with the other arguments
  * merge arguments in this order:
    1. common arguments
    2. task specific arguments
    3. user arguments
+ * use OO
+ * run "just lint" after each task
 
 # Sample Config
 
@@ -48,10 +51,14 @@ $ taskrunner -v catfood 53g dry food
 task rc.verbose=blank,header,label,new-uuid rc.context=none +catfood Fed cat 53g dry food
 $ taskrunner list
 Taskrunner v0.1.0
+  - catfood
+  - litter (Clean litterboxes once a day)
+$ taskrunner list --color
+Taskrunner v0.1.0
 
 | Task      | Description                  |
 +-----------+------------------------------+
-| catfood   |                              |
-| litter    | Clean litterboxes once a day |
+| [bold]catfood[/bold]   |                              |
+| [bold]litter[/bold]    | Clean litterboxes once a day |
 ```
-IMPORTANt: the sample tabular output is not a requirement. Rely on the Rich library for exact formating.
+IMPORTANt: the above sample Rich tabular output is not a requirement. Rely on the Rich library for exact formating.

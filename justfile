@@ -29,10 +29,6 @@ sync-dev:
 lock:
     uv lock --upgrade
 
-# Format code with ruff. DO NOT USE 'format' (too opininated). Just rely on linter (ruff check)
-# format:
-#     uv run ruff format .
-
 # Run ruff lint (with auto-fix where safe)
 lint:
     uv run ruff check --fix .
@@ -62,7 +58,7 @@ test-all:
 # ────────────────────────────────────────────────────────────────────────────
 
 # Recommended pre-PR / pre-merge sequence
-check: format lint-check test-cov
+check: lint-check test-cov
     @echo ""
     @echo "All checks passed ✓"
 
@@ -94,7 +90,7 @@ deps-outdated:
 # ────────────────────────────────────────────────────────────────────────────
 
 # Prepare fresh environment + checks
-dev-ready: sync format lint test
+dev-ready: sync lint test
 
 # Typical minimal CI job
 ci: lint-check test-all
